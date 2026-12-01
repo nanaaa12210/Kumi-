@@ -5,518 +5,1503 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KUMIÉ | Café • Matcha • Sweets</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --cream:#FAF6EF;
-  --beige:#EDE1D4;
-  --pink:#E9C2CB;
-  --cherry:#C77E91;
-  --matcha:#AAB99A;
-  --green:#687B5D;
-  --dark:#403B36;
-  --white:#fff;
+  --cream:#f8f1e7;
+  --paper:#fffaf3;
+  --beige:#e9d8c2;
+  --brown:#593b2b;
+  --coffee:#76513c;
+  --gold:#b38a50;
+  --pink:#e8b9c3;
+  --rose:#c8798c;
+  --green:#78866b;
+  --ink:#49352b;
+  --muted:#8a786b;
+  --line:#eadccc;
 }
+
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   background:var(--cream);
-  color:var(--dark);
-  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
 }
-button,input,select{font:inherit}
-button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+
+.topbar{
+  background:var(--brown);
+  color:#fff6eb;
+  text-align:center;
+  padding:10px;
+  font-size:.75rem;
+  letter-spacing:.14em;
+}
+
 header{
-  position:sticky;top:0;z-index:10;
-  background:#FAF6EFEE;
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#f8f1e7ed;
   backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--beige);
+  border-bottom:1px solid var(--line);
 }
+
 .nav{
-  max-width:1150px;margin:auto;padding:15px 22px;
-  display:flex;align-items:center;justify-content:space-between;
-  gap:15px;
+  max-width:1180px;
+  margin:auto;
+  padding:12px 22px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
 }
-.logo{
-  color:var(--green);font-family:Georgia,serif;
-  font-size:32px;letter-spacing:3px;font-weight:bold;
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
 }
-.logo small{
-  display:block;font-family:Arial,sans-serif;
-  font-size:9px;letter-spacing:2px;color:var(--cherry);
-  text-align:center;margin-top:2px;
+
+.brand img{
+  width:52px;
+  height:52px;
+  object-fit:cover;
+  border-radius:50%;
+  border:1px solid var(--gold);
 }
-.nav-links{display:flex;gap:22px;align-items:center}
-.nav-links a{color:var(--dark);text-decoration:none;font-size:14px}
-.nav-links a:hover{color:var(--cherry)}
-.cart-button,.primary{
-  background:var(--green);color:white;border:0;
-  border-radius:25px;padding:12px 19px;font-weight:bold;
+
+.brandname{
+  font:600 1.5rem 'Playfair Display',serif;
+  letter-spacing:.14em;
+  color:var(--brown);
 }
-.cart-button:hover,.primary:hover{background:#53654A}
+
+.brandname small{
+  display:block;
+  font:600 .55rem 'DM Sans';
+  letter-spacing:.2em;
+}
+
+.navlinks{
+  display:flex;
+  gap:22px;
+  align-items:center;
+  font-size:.85rem;
+  color:var(--coffee);
+}
+
+.navlinks a:hover{color:var(--rose)}
+
+.cartbtn,.btn{
+  border:0;
+  border-radius:99px;
+  padding:12px 19px;
+  background:var(--brown);
+  color:white;
+  font-weight:600;
+}
+
+.cartbtn:hover,.btn:hover{background:var(--gold)}
+
+.cartcount{
+  display:inline-grid;
+  place-items:center;
+  margin-left:5px;
+  background:var(--pink);
+  color:var(--brown);
+  width:22px;
+  height:22px;
+  border-radius:50%;
+  font-size:.75rem;
+}
+
+.menu-toggle{display:none}
+
 .hero{
-  max-width:1150px;margin:35px auto;padding:20px 22px;
-  display:grid;grid-template-columns:1fr 1fr;gap:35px;
+  max-width:1180px;
+  margin:35px auto 65px;
+  padding:0 22px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
   align-items:center;
 }
+
+.hero-copy{padding:25px 0}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+}
+
 .hero h1{
-  font-family:Georgia,serif;font-size:clamp(42px,6vw,70px);
-  color:var(--green);line-height:1.05;margin:10px 0;
+  font:500 clamp(3rem,6vw,5.4rem)/1.05 'Playfair Display',serif;
+  color:var(--brown);
+  margin:18px 0;
 }
-.hero p{line-height:1.8;color:#746A61;max-width:450px}
-.eyebrow{color:var(--cherry);letter-spacing:3px;font-size:12px;font-weight:bold}
-.hero img{
-  width:100%;height:390px;object-fit:cover;
-  border-radius:48% 48% 15px 15px;
+
+.hero h1 em{color:var(--rose)}
+
+.hero p{
+  line-height:1.8;
+  color:var(--muted);
+  max-width:480px;
 }
-.section{max-width:1150px;margin:55px auto;padding:0 22px}
-.section-title{text-align:center;margin-bottom:28px}
-.section-title h2{
-  font-family:Georgia,serif;color:var(--green);
-  font-size:36px;margin:8px 0;
+
+.hero-actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:25px;
 }
-.section-title p{color:#82776E;font-size:14px}
+
+.btn-outline{
+  background:transparent;
+  color:var(--brown);
+  border:1px solid var(--gold);
+}
+
+.hero-note{
+  font:italic 1rem 'Playfair Display';
+  color:var(--green);
+  margin-top:22px;
+}
+
+.hero-art{position:relative}
+
+.hero-art img{
+  width:100%;
+  height:470px;
+  object-fit:cover;
+  border-radius:48% 48% 18px 18px;
+  border:8px solid var(--paper);
+  box-shadow:0 18px 45px #60432a20;
+}
+
+.stamp{
+  position:absolute;
+  bottom:20px;
+  left:-20px;
+  background:var(--paper);
+  border:1px solid var(--gold);
+  border-radius:50%;
+  width:120px;
+  height:120px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font:italic 1.1rem 'Playfair Display';
+  color:var(--brown);
+  transform:rotate(-8deg);
+}
+
+.flower{
+  position:absolute;
+  color:var(--rose);
+  font-size:2.5rem;
+  opacity:.7;
+}
+.f1{right:-8px;top:0}
+.f2{left:5px;bottom:5px;font-size:1.6rem}
+
+.section{
+  max-width:1180px;
+  margin:auto;
+  padding:48px 22px;
+}
+
+.section-head{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-head h2{
+  font:500 clamp(2rem,4vw,3.1rem) 'Playfair Display',serif;
+  color:var(--brown);
+  margin:10px 0;
+}
+
+.section-head p{
+  color:var(--muted);
+  line-height:1.7;
+  max-width:600px;
+  margin:auto;
+}
+
+.promise{
+  background:#efe2d2;
+  border-block:1px solid #e4d1bb;
+}
+
+.promise-inner{
+  max-width:1180px;
+  margin:auto;
+  padding:24px 22px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  text-align:center;
+}
+
+.promise-item{
+  color:var(--coffee);
+  font-size:.9rem;
+}
+
+.promise-item b{
+  display:block;
+  font:italic 1.2rem 'Playfair Display';
+  color:var(--brown);
+  margin-bottom:5px;
+}
+
 .filters{
-  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
-  margin:25px 0;
+  display:flex;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:25px 0 32px;
 }
+
 .filter{
-  border:1px solid var(--matcha);background:transparent;
-  padding:9px 17px;border-radius:25px;color:var(--green);
+  border:1px solid var(--beige);
+  background:var(--paper);
+  color:var(--coffee);
+  padding:9px 17px;
+  border-radius:99px;
 }
-.filter.active,.filter:hover{background:var(--green);color:white}
-.products{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+
+.filter.active,.filter:hover{
+  background:var(--brown);
+  color:white;
 }
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
 .product{
-  background:white;border-radius:18px;overflow:hidden;
-  box-shadow:0 5px 20px #54412A0D;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 8px 24px #533b2510;
+  display:flex;
+  flex-direction:column;
   transition:.2s;
 }
-.product:hover{transform:translateY(-4px)}
-.product img{width:100%;height:225px;object-fit:cover;display:block}
-.product-info{padding:18px}
-.product-info h3{font-family:Georgia,serif;margin:0 0 8px;color:var(--green);font-size:21px}
-.product-info p{font-size:13px;color:#82776E;line-height:1.5;min-height:40px}
-.price{font-weight:bold;color:var(--cherry);font-size:19px}
-.product-actions{display:flex;gap:8px;margin-top:14px}
-.secondary{
-  background:var(--pink);color:#59464A;border:0;
-  border-radius:20px;padding:10px 13px;flex:1;
+
+.product:hover{transform:translateY(-5px)}
+
+.product img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  background:var(--beige);
 }
-.product-actions .primary{flex:1;padding:10px 13px}
-.promo{
-  background:#E9C2CB55;padding:35px 20px;text-align:center;
-  border-radius:20px;margin:45px 22px;
+
+.product-info{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
 }
-.promo h2{font-family:Georgia,serif;color:var(--green);font-size:30px}
-footer{
-  background:#687B5D;color:white;text-align:center;
-  padding:35px 20px;margin-top:60px;line-height:1.8;
+
+.tag{
+  font-size:.67rem;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  color:var(--green);
+  font-weight:700;
 }
-footer strong{font-family:Georgia,serif;font-size:28px;letter-spacing:3px}
-.overlay{
-  display:none;position:fixed;inset:0;background:#211C1BCC;
-  z-index:30;align-items:center;justify-content:center;padding:15px;
+
+.product h3{
+  font:600 1.3rem 'Playfair Display';
+  margin:8px 0;
+  color:var(--brown);
 }
-.overlay.show{display:flex}
-.modal{
-  background:var(--cream);width:min(560px,100%);
-  max-height:90vh;overflow:auto;border-radius:20px;padding:25px;
-  position:relative;
+
+.product p{
+  font-size:.85rem;
+  line-height:1.6;
+  color:var(--muted);
+  flex:1;
 }
-.close{
-  position:absolute;right:17px;top:12px;
-  border:0;background:transparent;font-size:27px;color:var(--green);
+
+.product-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
 }
-.modal h2{font-family:Georgia,serif;color:var(--green);margin-top:5px}
-.modal img{width:100%;height:220px;object-fit:cover;border-radius:14px}
-.modal label{display:block;margin:13px 0 6px;font-size:13px;font-weight:bold}
-.modal input,.modal select{
-  width:100%;padding:12px;border:1px solid var(--beige);
-  border-radius:10px;background:white;color:var(--dark);
+
+.price{
+  font-weight:700;
+  color:var(--coffee);
 }
-.cart-line{
-  display:flex;justify-content:space-between;gap:12px;
-  padding:13px 0;border-bottom:1px solid var(--beige);
+
+.price small{
+  display:block;
+  font-size:.65rem;
+  color:var(--muted);
+  font-weight:400;
+}
+
+.add{
+  border:0;
+  background:var(--beige);
+  color:var(--brown);
+  border-radius:99px;
+  padding:10px 14px;
+  font-weight:700;
+  font-size:.78rem;
+}
+
+.add:hover{background:var(--pink)}
+.add:disabled{opacity:.55;cursor:not-allowed}
+
+.season{
+  background:linear-gradient(120deg,#e9d8c2,#f7e8e4 60%,#e7eadf);
+  border-radius:28px;
+  padding:38px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:24px;
+}
+
+.season h2{
+  font:italic 2.7rem 'Playfair Display';
+  color:var(--brown);
+  margin:10px 0;
+}
+
+.season p{
+  color:var(--coffee);
+  line-height:1.7;
+}
+
+.season-visual{
+  font-size:7rem;
+  text-align:center;
+}
+
+.season-empty{
+  background:#fffaf4aa;
+  border:1px dashed #c6a77e;
+  border-radius:18px;
+  padding:18px;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.gallery-grid img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  border-radius:16px;
+  border:5px solid var(--paper);
+  box-shadow:0 10px 25px #60432a15;
+}
+
+.about{
+  background:var(--brown);
+  color:#fff4e8;
+  border-radius:28px;
+  padding:42px;
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:35px;
   align-items:center;
 }
-.cart-line small{display:block;color:#82776E;margin-top:4px}
-.qty{display:flex;align-items:center;gap:8px}
+
+.about-logo{
+  width:100%;
+  max-width:280px;
+  border-radius:50%;
+  border:7px solid #f9eddf;
+  justify-self:center;
+}
+
+.about h2{
+  font:italic 2.8rem 'Playfair Display';
+  margin:0 0 12px;
+}
+
+.about p{
+  color:#e9d8c8;
+  line-height:1.8;
+}
+
+.socials{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+.social{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid #d8bd9c;
+  border-radius:99px;
+  padding:10px 16px;
+  color:#fff7ed;
+  font-size:.86rem;
+}
+
+.social:hover{background:#ffffff18}
+
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+footer strong{color:var(--brown)}
+
+/* Flores de cerezo y dibujitos decorativos */
+.cherry{
+  position:fixed;
+  pointer-events:none;
+  z-index:-1;
+  color:#d58fa2;
+  opacity:.20;
+  font-size:38px;
+}
+
+.cherry.one{top:22%;left:2%}
+.cherry.two{top:65%;right:3%;font-size:30px}
+.cherry.three{top:88%;left:12%;font-size:25px}
+.cherry.four{top:45%;right:12%;font-size:20px}
+
+.coffee-doodle{
+  position:fixed;
+  pointer-events:none;
+  z-index:-1;
+  color:var(--gold);
+  opacity:.13;
+  font-size:27px;
+}
+
+.coffee-doodle.one{top:35%;left:5%}
+.coffee-doodle.two{top:78%;right:7%}
+.coffee-doodle.three{top:8%;right:18%}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#2e211bc0;
+  z-index:50;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.overlay.show{display:flex}
+
+.modal{
+  background:var(--paper);
+  width:min(560px,100%);
+  max-height:90vh;
+  overflow:auto;
+  border-radius:22px;
+  padding:25px;
+}
+
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding-bottom:13px;
+  margin-bottom:16px;
+}
+
+.modal h2{
+  font:italic 1.8rem 'Playfair Display';
+  color:var(--brown);
+  margin:0;
+}
+
+.close{
+  border:0;
+  background:#efe2d2;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  color:var(--brown);
+  font-size:1.2rem;
+}
+
+.cart-line{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.cart-line small{
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.qty{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
 .qty button{
-  border:0;background:var(--beige);border-radius:50%;
-  width:27px;height:27px;color:var(--green);
+  border:1px solid var(--line);
+  background:white;
+  border-radius:50%;
+  width:27px;
+  height:27px;
+  color:var(--brown);
 }
-.remove{border:0;background:none;color:var(--cherry);font-size:12px}
+
 .total{
-  display:flex;justify-content:space-between;
-  font-weight:bold;font-size:20px;margin:20px 0;color:var(--green);
+  display:flex;
+  justify-content:space-between;
+  font-weight:700;
+  font-size:1.1rem;
+  padding:18px 0;
 }
-.full{width:100%;margin-top:10px}
-.note{
-  background:#E9C2CB55;padding:12px;border-radius:10px;
-  color:#76545D;font-size:12px;line-height:1.5;
+
+.empty{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
 }
-.empty{text-align:center;padding:30px;color:#82776E}
-.receipt{
-  background:white;color:#39352F;padding:25px;
-  border:1px dashed #B9AA9A;border-radius:8px;
-  font-family:"Courier New",monospace;
+
+.field{
+  display:grid;
+  gap:6px;
+  margin:12px 0;
 }
-.receipt h2{text-align:center;color:#687B5D;letter-spacing:4px}
-.receipt p{text-align:center;font-size:12px}
-.receipt hr{border:0;border-top:1px dashed #B9AA9A;margin:15px 0}
-.receipt-row{display:flex;justify-content:space-between;gap:10px;margin:9px 0;font-size:13px}
-.receipt-total{font-size:18px;font-weight:bold}
-@media(max-width:760px){
- .hero{grid-template-columns:1fr;margin-top:15px}
- .hero img{height:280px}
- .products{grid-template-columns:repeat(2,1fr)}
- .nav-links{display:none}
+
+.field label{
+  font-size:.8rem;
+  font-weight:700;
+  color:var(--coffee);
 }
-@media(max-width:480px){
- .products{grid-template-columns:1fr}
- .product img{height:230px}
- .logo{font-size:26px}
+
+.field input,.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:white;
+  color:var(--ink);
 }
+
+.notice{
+  background:#f3e8dc;
+  border-radius:12px;
+  padding:13px;
+  font-size:.82rem;
+  line-height:1.6;
+  color:var(--coffee);
+}
+
+.full{width:100%}
+.receipt{line-height:1.7;font-size:.9rem}
+
+@media(max-width:800px){
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:75px;
+    left:0;
+    right:0;
+    background:var(--cream);
+    padding:20px;
+    flex-direction:column;
+  }
+
+  .navlinks.open{display:flex}
+
+  .menu-toggle{
+    display:block;
+    border:1px solid var(--line);
+    background:var(--paper);
+    padding:9px;
+    border-radius:10px;
+  }
+
+  .hero{
+    grid-template-columns:1fr;
+    margin-top:10px;
+  }
+
+  .hero-art img{height:350px}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .season{grid-template-columns:1fr;padding:25px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;text-align:center;padding:28px}
+  .socials{justify-content:center}
+}
+
+@media(max-width:520px){
+  .product-grid,.gallery-grid{grid-template-columns:1fr}
+  .promise-inner{grid-template-columns:1fr}
+  .hero h1{font-size:3rem}
+}
+
 @media print{
- body *{visibility:hidden!important}
- #receiptContent,#receiptContent *{visibility:visible!important}
- #receiptContent{
-   position:absolute;left:0;top:0;width:100%;
-   box-shadow:none;border:0;
- }
- .no-print{display:none!important}
+  body *{visibility:hidden!important}
+  #receiptOverlay,#receiptOverlay *{visibility:visible!important}
+  #receiptOverlay{
+    display:block!important;
+    position:absolute;
+    inset:0;
+    background:white;
+    padding:0;
+  }
+  .modal{
+    box-shadow:none;
+    max-height:none;
+    max-width:100%;
+    border:0;
+  }
+  .modal-head,#printReceipt{display:none!important}
 }
 </style>
 </head>
+
 <body>
 
+<div class="cherry one">🌸</div>
+<div class="cherry two">✿</div>
+<div class="cherry three">🌸</div>
+<div class="cherry four">✧</div>
+
+<div class="coffee-doodle one">☕</div>
+<div class="coffee-doodle two">♡</div>
+<div class="coffee-doodle three">✦</div>
+
+<div class="topbar">
+  CAFÉ • MATCHA • SWEETS | UN MOMENTO BONITO EN CADA SORBO
+</div>
+
 <header>
- <nav class="nav">
-  <a href="#" style="text-decoration:none">
-   <div class="logo">KUMIÉ<small>CAFÉ • MATCHA • SWEETS</small></div>
+<nav class="nav">
+
+  <a href="#inicio" class="brand">
+    <img src="assets/logo-kumie.webp" alt="Logo KUMIÉ">
+    <span class="brandname">
+      KUMIÉ
+      <small>CAFÉ • MATCHA • SWEETS</small>
+    </span>
   </a>
-  <div class="nav-links">
-   <a href="#inicio">Inicio</a>
-   <a href="#menu">Menú</a>
-   <a href="#nosotros">Nosotros</a>
+
+  <button class="menu-toggle" id="menuToggle">☰</button>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#inicio">Inicio</a>
+    <a href="#menu">Menú</a>
+    <a href="#temporada">Temporada</a>
+    <a href="#galeria">Galería</a>
+    <a href="#nosotros">Nosotros</a>
   </div>
-  <button class="cart-button" onclick="openCart()">Mi carrito (<span id="cartCount">0</span>)</button>
- </nav>
+
+  <button class="cartbtn" id="openCart">
+    Mi carrito <span class="cartcount" id="cartCount">0</span>
+  </button>
+
+</nav>
 </header>
 
 <main>
+
 <section class="hero" id="inicio">
- <div>
-  <span class="eyebrow">UN MOMENTO PARA TI</span>
-  <h1>Pequeños momentos, grandes sabores.</h1>
-  <p>Descubre un espacio lleno de café, matcha y dulces especiales. En KUMIÉ cada detalle está pensado para disfrutar.</p>
-  <a href="#menu"><button class="primary">Explorar menú</button></a>
- </div>
- <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000" alt="Café servido en una mesa acogedora">
+
+  <div class="hero-copy">
+    <span class="eyebrow">Bienvenidos a KUMIÉ</span>
+
+    <h1>
+      Un dulce momento,
+      <em>hecho para ti.</em>
+    </h1>
+
+    <p>
+      Descubre una experiencia llena de café, matcha,
+      bebidas especiales y postres preparados para
+      disfrutar cada pequeño momento.
+    </p>
+
+    <div class="hero-actions">
+      <a class="btn" href="#menu">Descubrir menú</a>
+      <a class="btn btn-outline" href="#nosotros">Conócenos</a>
+    </div>
+
+    <div class="hero-note">
+      ✿ Donde cada sorbo florece ✿
+    </div>
+  </div>
+
+  <div class="hero-art">
+    <img src="assets/frappe-fresa.webp" alt="Bebida de fresa KUMIÉ">
+
+    <div class="stamp">
+      Hecho con<br>
+      mucho cariño<br>
+      ♡ KUMIÉ ♡
+    </div>
+
+    <span class="flower f1">✿</span>
+    <span class="flower f2">✧</span>
+  </div>
+
 </section>
+
+<div class="promise">
+  <div class="promise-inner">
+
+    <div class="promise-item">
+      <b>☕ Café con encanto</b>
+      Sabores para disfrutar
+    </div>
+
+    <div class="promise-item">
+      <b>🌸 Un toque especial</b>
+      Detalles que enamoran
+    </div>
+
+    <div class="promise-item">
+      <b>🍰 Dulces momentos</b>
+      Pequeños gustos, grandes sonrisas
+    </div>
+
+  </div>
+</div>
 
 <section class="section" id="menu">
- <div class="section-title">
-  <span class="eyebrow">HECHO CON CARIÑO</span>
-  <h2>Nuestro menú</h2>
-  <p>Encuentra tu nuevo favorito en KUMIÉ.</p>
- </div>
- <div class="filters" id="filters">
-  <button class="filter active" onclick="filterProducts('Todos',this)">Todos</button>
-  <button class="filter" onclick="filterProducts('Café',this)">Café</button>
-  <button class="filter" onclick="filterProducts('Matcha',this)">Matcha</button>
-  <button class="filter" onclick="filterProducts('Frappés',this)">Frappés</button>
-  <button class="filter" onclick="filterProducts('Postres',this)">Postres</button>
- </div>
- <div class="products" id="products"></div>
+
+  <div class="section-head">
+    <span class="eyebrow">Nuestros sabores</span>
+    <h2>El menú de KUMIÉ</h2>
+    <p>Elige tu favorito y disfruta un momento delicioso.</p>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="todos">Todos</button>
+    <button class="filter" data-filter="bebidas">Bebidas</button>
+    <button class="filter" data-filter="postres">Postres</button>
+    <button class="filter" data-filter="salados">Salados</button>
+    <button class="filter" data-filter="especiales">Especiales</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+
 </section>
 
-<section class="promo">
- <span class="eyebrow">EL TOQUE ESPECIAL DE KUMIÉ</span>
- <h2>Un antojo siempre merece un momento especial.</h2>
- <p>Tu bebida favorita te está esperando. ♡</p>
+<section class="section" id="temporada">
+
+  <div class="season">
+
+    <div>
+      <span class="eyebrow">Edición especial</span>
+
+      <h2>Cafés de temporada</h2>
+
+      <p>
+        Una colección que cambia con cada estación.
+        Aquí encontrarás nuevas bebidas, sabores especiales
+        y creaciones temporales de KUMIÉ.
+      </p>
+
+      <div class="season-empty">
+        🌸 Próximamente: nuevos sabores de temporada.
+        <br>
+        Esta sección está preparada para agregar tus próximas bebidas.
+      </div>
+    </div>
+
+    <div class="season-visual">☕🌸</div>
+
+  </div>
+
+</section>
+
+<section class="section" id="galeria">
+
+  <div class="section-head">
+    <span class="eyebrow">Un vistazo a KUMIÉ</span>
+    <h2>Nuestra galería</h2>
+    <p>
+      Un poquito de los sabores y detalles que hacen
+      especial a nuestra cafetería.
+    </p>
+  </div>
+
+  <div class="gallery-grid">
+    <img src="assets/sakura-bonbom.webp" alt="Sakura BonBom">
+    <img src="assets/croissant-fresa.webp" alt="Croissant de fresa">
+    <img src="assets/latte-redvelvet.webp" alt="Latte y galletas">
+    <img src="assets/frappe-chocolate.webp" alt="Frappé de chocolate">
+    <img src="assets/oreo-cheesecake.webp" alt="Oreo y cheesecake">
+    <img src="assets/logo-kumie.webp" alt="Logo de KUMIÉ">
+  </div>
+
 </section>
 
 <section class="section" id="nosotros">
- <div class="section-title">
-  <span class="eyebrow">NUESTRA ESENCIA</span>
-  <h2>Bienvenido a KUMIÉ</h2>
-  <p>Un concepto de cafetería creado para combinar sabores deliciosos, una presentación especial y un ambiente acogedor.</p>
- </div>
+
+  <div class="about">
+
+    <img class="about-logo"
+      src="assets/logo-kumie.webp"
+      alt="KUMIÉ">
+
+    <div>
+      <span class="eyebrow">Conoce nuestra esencia</span>
+
+      <h2>Nosotros</h2>
+
+      <p>
+        KUMIÉ nace de la idea de crear un espacio acogedor
+        donde el café, el matcha y los postres se convierten
+        en pequeños momentos especiales. Cada detalle está
+        inspirado en la calidez, la creatividad y la belleza
+        de las flores de cerezo.
+      </p>
+
+      <p>
+        Síguenos en nuestras redes sociales y descubre
+        nuestras bebidas, postres y novedades.
+      </p>
+
+      <div class="socials">
+
+        <a class="social"
+          href="https://www.instagram.com/kumie._coffe/"
+          target="_blank"
+          rel="noopener">
+          ◎ Instagram · @Kumie._coffe
+        </a>
+
+        <span class="social">
+          ♪ TikTok · Próximamente
+        </span>
+
+      </div>
+    </div>
+
+  </div>
+
 </section>
+
 </main>
 
 <footer>
- <strong>KUMIÉ</strong>
- <div>CAFÉ • MATCHA • SWEETS</div>
- <p>Un lugar para disfrutar cada pequeño momento. ♡</p>
- <small>Proyecto escolar · Tienda de demostración</small>
+  <strong>KUMIÉ</strong> · CAFÉ • MATCHA • SWEETS
+  <br>
+  Proyecto escolar · Tienda y pedidos demostrativos
 </footer>
 
-<!-- DETALLES DEL PRODUCTO -->
-<div class="overlay" id="productModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('productModal')">×</button>
-  <div id="productDetail"></div>
- </div>
-</div>
-
 <!-- CARRITO -->
-<div class="overlay" id="cartModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('cartModal')">×</button>
-  <h2>Tu carrito ♡</h2>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-  <button class="primary full" onclick="goCheckout()">Continuar con mi pedido</button>
-  <button class="secondary full" onclick="closeModal('cartModal')">Seguir explorando</button>
- </div>
+
+<div class="overlay" id="cartOverlay">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h2>Tu carrito</h2>
+      <button class="close" data-close="cartOverlay">×</button>
+    </div>
+
+    <div id="cartContent"></div>
+
+  </div>
+
 </div>
 
-<!-- CHECKOUT -->
-<div class="overlay" id="checkoutModal">
- <div class="modal">
-  <button class="close" onclick="closeModal('checkoutModal')">×</button>
-  <h2>Finalizar pedido</h2>
-  <p style="color:#82776E;font-size:13px">Completa los datos de demostración para generar tu ticket.</p>
-  <div class="note">♡ Esta es una compra ficticia para un proyecto escolar. No escribas datos personales ni bancarios reales.</div>
-  <form id="checkoutForm">
-   <label for="customerName">Nombre de demostración</label>
-   <input id="customerName" maxlength="40" placeholder="Ej. Cliente KUMIÉ" required>
-   <label for="payment">Método de pago ficticio</label>
-   <select id="payment" required>
-    <option value="Efectivo (simulado)">Efectivo</option>
-    <option value="Tarjeta (simulada)">Tarjeta</option>
-    <option value="Transferencia (simulada)">Transferencia</option>
-   </select>
-   <label for="delivery">Tipo de entrega</label>
-   <select id="delivery">
-    <option value="Recoger en cafetería">Recoger en cafetería</option>
-    <option value="Entrega de demostración">Entrega de demostración</option>
-   </select>
-   <div class="total"><span>Total a pagar</span><span id="checkoutTotal">$0.00</span></div>
-   <button class="primary full" type="submit">Confirmar pedido de demostración</button>
-  </form>
- </div>
+<!-- FINALIZAR PEDIDO -->
+
+<div class="overlay" id="checkoutOverlay">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h2>Finalizar pedido</h2>
+      <button class="close" data-close="checkoutOverlay">×</button>
+    </div>
+
+    <form id="checkoutForm">
+
+      <div class="notice">
+        Este es un proyecto escolar: el pedido, el pago
+        y el comprobante son completamente ficticios.
+        No se realiza ningún cobro ni se envía un pedido real.
+      </div>
+
+      <div class="field">
+        <label for="customerName">Nombre (puede ser ficticio)</label>
+        <input id="customerName"
+          required
+          maxlength="40"
+          placeholder="¿Cómo te llamas?">
+      </div>
+
+      <div class="field">
+        <label for="delivery">Entrega de demostración</label>
+        <select id="delivery">
+          <option>Recoger en cafetería (simulado)</option>
+          <option>Entrega a domicilio (simulada)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="payment">Método de pago simulado</label>
+        <select id="payment">
+          <option>Efectivo</option>
+          <option>Tarjeta (simulación, sin datos bancarios)</option>
+          <option>Transferencia (simulación, sin datos bancarios)</option>
+        </select>
+      </div>
+
+      <div class="total">
+        <span>Total demostrativo</span>
+        <span id="checkoutTotal">$0 MXN</span>
+      </div>
+
+      <button class="btn full" type="submit">
+        Crear comprobante ficticio
+      </button>
+
+    </form>
+
+  </div>
+
 </div>
 
-<!-- TICKET -->
-<div class="overlay" id="receiptModal">
- <div class="modal">
-  <button class="close no-print" onclick="closeModal('receiptModal')">×</button>
-  <div id="receiptContent" class="receipt"></div>
-  <button class="primary full no-print" onclick="window.print()">Imprimir / Guardar como PDF</button>
-  <button class="secondary full no-print" onclick="newOrder()">Volver al menú</button>
- </div>
+<!-- COMPROBANTE -->
+
+<div class="overlay" id="receiptOverlay">
+
+  <div class="modal">
+
+    <div class="modal-head">
+      <h2>Comprobante KUMIÉ</h2>
+      <button class="close" data-close="receiptOverlay">×</button>
+    </div>
+
+    <div class="receipt" id="receipt"></div>
+
+    <button class="btn full" id="printReceipt">
+      Imprimir / Guardar PDF
+    </button>
+
+  </div>
+
 </div>
 
 <script>
-const products=[
- {id:1,name:"Sakura BonBom",category:"Frappés",price:89,
-  desc:"Frappé cremoso exclusivo de KUMIÉ, con un toque dulce y especial.",
-  ingredients:"Leche, fresa, crema y decoración dulce.",
-  img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=800"},
- {id:2,name:"Coconut Cloud",category:"Postres",price:49,
-  desc:"Pequeño postre suave y delicado con sabor a coco.",
-  ingredients:"Coco, crema, leche y base de galleta.",
-  img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"},
- {id:3,name:"Strawberry Rafaello",category:"Frappés",price:85,
-  desc:"Bebida cremosa de fresa con chocolate blanco.",
-  ingredients:"Fresas, leche, café opcional y chocolate blanco.",
-  img:"https://images.unsplash.com/photo-1553530666-ba11a7da3888?w=800"},
- {id:4,name:"Strawberry Matcha",category:"Matcha",price:79,
-  desc:"La combinación de matcha y fresa en una bebida refrescante.",
-  ingredients:"Matcha, leche y preparación de fresa.",
-  img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800"},
- {id:5,name:"Latte Vainilla",category:"Café",price:59,
-  desc:"Café suave con leche y un delicado toque de vainilla.",
-  ingredients:"Espresso, leche y vainilla.",
-  img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"},
- {id:6,name:"Cappuccino",category:"Café",price:55,
-  desc:"Un clásico de café con espuma cremosa.",
-  ingredients:"Espresso, leche vaporizada y espuma de leche.",
-  img:"https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=800"},
- {id:7,name:"Croissant de fresa",category:"Postres",price:65,
-  desc:"Croissant doradito con relleno dulce de fresa.",
-  ingredients:"Croissant, crema y fresas.",
-  img:"https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800"},
- {id:8,name:"Matcha Latte",category:"Matcha",price:69,
-  desc:"Matcha con leche, suave y delicioso.",
-  ingredients:"Matcha, leche y un toque de endulzante.",
-  img:"https://images.unsplash.com/photo-1515823064-d6e0c04616a7?w=800"},
- {id:9,name:"Frappé de café",category:"Frappés",price:69,
-  desc:"Bebida fría de café con textura cremosa.",
-  ingredients:"Café, leche, hielo y crema.",
-  img:"https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=800"}
+
+const products = [
+
+  {
+    id:'cap',
+    name:'Cappuccino clásico',
+    category:'bebidas',
+    price:75,
+    image:null,
+    tag:'Clásico',
+    desc:'Espresso, leche vaporizada y espuma de leche con cacao espolvoreado.'
+  },
+
+  {
+    id:'oreo',
+    name:'Oreo Milkshake',
+    category:'bebidas',
+    price:110,
+    image:'assets/oreo-cheesecake.webp',
+    tag:'Favorito',
+    desc:'Batido de helado de vainilla, galletas Oreo trituradas, crema batida y jarabe de chocolate.'
+  },
+
+  {
+    id:'tea',
+    name:'Té de cerezo y jazmín',
+    category:'bebidas',
+    price:65,
+    image:'assets/logo-kumie.webp',
+    tag:'Floral',
+    desc:'Infusión delicada de té verde con flores de cerezo y jazmín.'
+  },
+
+  {
+    id:'croissant-almendra',
+    name:'Croissant de almendra',
+    category:'postres',
+    price:85,
+    image:null,
+    tag:'Panadería',
+    desc:'Hojaldre artesanal relleno de crema frangipane y cubierto de almendras laminadas.'
+  },
+
+  {
+    id:'cheesecake',
+    name:'Cheesecake de chocolate',
+    category:'postres',
+    price:130,
+    image:'assets/oreo-cheesecake.webp',
+    tag:'Postre',
+    desc:'Pastel de queso cremoso sobre base de galleta con ganache de chocolate y frutos rojos.'
+  },
+
+  {
+    id:'toast',
+    name:'Tostada de aguacate y huevo poché',
+    category:'salados',
+    price:120,
+    image:null,
+    tag:'Salado',
+    desc:'Pan de masa madre tostado, aguacate triturado, huevo pochado y copos de chile.'
+  },
+
+  {
+    id:'sakura',
+    name:'Sakura BonBom',
+    category:'especiales',
+    price:159,
+    image:'assets/sakura-bonbom.webp',
+    tag:'Bebida exclusiva',
+    desc:'Frappé cremoso de frutos rojos con chocolate blanco y un toque de vainilla, decorado con crema batida, chocolate relleno de fresa y crunch de frutos rojos.'
+  },
+
+  {
+    id:'strawberry-frappe',
+    name:'Frappé de fresa natural',
+    category:'especiales',
+    price:null,
+    image:'assets/frappe-fresa.webp',
+    tag:'Especial KUMIÉ',
+    desc:'Bebida cremosa de fresa natural con crema batida y trocitos de fruta.'
+  },
+
+  {
+    id:'croissant-fresa',
+    name:'Croissant de fresa',
+    category:'postres',
+    price:null,
+    image:'assets/croissant-fresa.webp',
+    tag:'Especial KUMIÉ',
+    desc:'Croissant hojaldrado relleno de crema rosa y fresas frescas.'
+  },
+
+  {
+    id:'latte-red',
+    name:'Latte helado & Red Velvet Cookies',
+    category:'especiales',
+    price:null,
+    image:'assets/latte-redvelvet.webp',
+    tag:'Combo especial',
+    desc:'Latte helado acompañado de galletas red velvet con relleno cremoso.'
+  },
+
+  {
+    id:'choco-frappe',
+    name:'Frappé de chocolate',
+    category:'especiales',
+    price:null,
+    image:'assets/frappe-chocolate.webp',
+    tag:'Especial KUMIÉ',
+    desc:'Frappé de chocolate con crema batida, salsa de chocolate y topping dulce.'
+  },
+
+  {
+    id:'coconut-cloud',
+    name:'Coconut Cloud',
+    category:'postres',
+    price:null,
+    image:null,
+    tag:'Acompañamiento especial',
+    desc:'Postrecito individual de tamaño pequeño, creado para acompañar las bebidas de KUMIÉ.'
+  },
+
+  {
+    id:'strawberry-rafaello',
+    name:'Strawberry Rafaello',
+    category:'especiales',
+    price:null,
+    image:null,
+    tag:'Bebida especial',
+    desc:'Bebida cremosa de fresa con chocolate blanco, inspirada en el sabor Rafaello.'
+  }
+
 ];
 
-let cart=[];
-let currentFilter="Todos";
+const cart = {};
 
-function money(n){
- return n.toLocaleString("es-MX",{style:"currency",currency:"MXN"});
-}
+const grid = document.getElementById('productGrid');
 
-function renderProducts(){
- const list=products.filter(p=>currentFilter==="Todos"||p.category===currentFilter);
- document.getElementById("products").innerHTML=list.map(p=>`
-  <article class="product">
-   <img src="${p.img}" alt="${p.name}" loading="lazy">
-   <div class="product-info">
-    <h3>${p.name}</h3>
-    <p>${p.desc}</p>
-    <div class="price">${money(p.price)}</div>
-    <div class="product-actions">
-     <button class="secondary" onclick="showProduct(${p.id})">Ver producto</button>
-     <button class="primary" onclick="addToCart(${p.id})">Agregar +</button>
-    </div>
-   </div>
-  </article>
- `).join("");
-}
+const money = n => '$' + n.toFixed(0) + ' MXN';
 
-function filterProducts(category,button){
- currentFilter=category;
- document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
- button.classList.add("active");
- renderProducts();
-}
+function renderProducts(filter='todos') {
 
-function showProduct(id){
- const p=products.find(x=>x.id===id);
- document.getElementById("productDetail").innerHTML=`
-  <img src="${p.img}" alt="${p.name}">
-  <h2>${p.name}</h2>
-  <p>${p.desc}</p>
-  <p><strong>Ingredientes:</strong> ${p.ingredients}</p>
-  <div class="price">${money(p.price)}</div>
-  <button class="primary full" onclick="addToCart(${p.id});closeModal('productModal')">Agregar al carrito</button>
- `;
- openModal("productModal");
-}
+  grid.innerHTML = '';
 
-function addToCart(id){
- const item=cart.find(x=>x.id===id);
- if(item)item.qty++;
- else cart.push({id,qty:1});
- updateCart();
-}
+  products
+    .filter(p => filter==='todos' || p.category===filter)
+    .forEach(p => {
 
-function updateCart(){
- document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
- const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
- document.getElementById("cartTotal").textContent=money(total);
- document.getElementById("checkoutTotal").textContent=money(total);
- const area=document.getElementById("cartItems");
- if(!cart.length){
-  area.innerHTML='<div class="empty">Tu carrito está vacío. ¡Agrega algo delicioso! ♡</div>';
-  return;
- }
- area.innerHTML=cart.map(item=>{
-  const p=products.find(x=>x.id===item.id);
-  return `<div class="cart-line">
-   <div><strong>${p.name}</strong><small>${money(p.price)} cada uno</small>
-    <button class="remove" onclick="removeItem(${p.id})">Eliminar</button>
-   </div>
-   <div class="qty">
-    <button onclick="changeQty(${p.id},-1)">−</button>
-    <span>${item.qty}</span>
-    <button onclick="changeQty(${p.id},1)">+</button>
-   </div>
-   <strong>${money(p.price*item.qty)}</strong>
-  </div>`;
- }).join("");
-}
+      const card = document.createElement('article');
 
-function changeQty(id,change){
- const item=cart.find(x=>x.id===id);
- if(!item)return;
- item.qty+=change;
- if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- updateCart();
-}
+      card.className = 'product';
 
-function removeItem(id){
- cart=cart.filter(x=>x.id!==id);
- updateCart();
-}
+      const img = p.image || 'assets/logo-kumie.webp';
 
-function openCart(){
- updateCart();
- openModal("cartModal");
-}
+      card.innerHTML = `
 
-function goCheckout(){
- if(!cart.length){alert("Agrega productos antes de continuar.");return;}
- closeModal("cartModal");
- updateCart();
- openModal("checkoutModal");
-}
+        <img src="${img}" alt="${p.name}">
 
-function openModal(id){document.getElementById(id).classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
+        <div class="product-info">
 
-document.getElementById("checkoutForm").addEventListener("submit",function(e){
- e.preventDefault();
- if(!cart.length)return;
+          <span class="tag">${p.tag}</span>
 
- const name=document.getElementById("customerName").value.trim();
- if(!name){alert("Escribe un nombre de demostración.");return;}
+          <h3>${p.name}</h3>
 
- const payment=document.getElementById("payment").value;
- const delivery=document.getElementById("delivery").value;
- const orderNumber="KM-"+Math.floor(10000+Math.random()*90000);
- const date=new Date().toLocaleString("es-MX");
- const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
+          <p>${p.desc}</p>
 
- const lines=cart.map(item=>{
-  const p=products.find(x=>x.id===item.id);
-  return `<div class="receipt-row"><span>${p.name} x ${item.qty}</span><span>${money(p.price*item.qty)}</span></div>`;
- }).join("");
+          <div class="product-foot">
 
- document.getElementById("receiptContent").innerHTML=`
-  <h2>KUMIÉ</h2>
-  <p>CAFÉ • MATCHA • SWEETS</p>
-  <p>COMPROBANTE DE DEMOSTRACIÓN</p>
-  <hr>
-  <div class="receipt-row"><span>Pedido:</span><strong>${orderNumber}</strong></div>
-  <div class="receipt-row"><span>Cliente:</span><span>${escapeHTML(name)}</span></div>
-  <div class="receipt-row"><span>Fecha:</span><span>${date}</span></div>
-  <div class="receipt-row"><span>Entrega:</span><span>${delivery}</span></div>
-  <div class="receipt-row"><span>Pago:</span><span>${payment}</span></div>
-  <hr>
-  <strong>PRODUCTOS</strong>
-  ${lines}
-  <hr>
-  <div class="receipt-row receipt-total"><span>TOTAL</span><span>${money(total)}</span></div>
-  <hr>
-  <p>¡GRACIAS POR ELEGIR KUMIÉ!</p>
-  <p>Esperamos verte pronto ♡</p>
-  <p><strong>ESTE PEDIDO ES FICTICIO</strong></p>
-  <p>No se realizó ningún cobro ni compra real.</p>
- `;
+            <span class="price">
 
- closeModal("checkoutModal");
- openModal("receiptModal");
- cart=[];
- updateCart();
- document.getElementById("checkoutForm").reset();
-});
+              ${p.price===null?'Precio por definir':money(p.price)}
 
-function escapeHTML(value){
- return value.replace(/[&<>"']/g,char=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[char]));
-}
+              ${p.price===null?'<small>Próximamente</small>':''}
 
-function newOrder(){
- closeModal("receiptModal");
- window.scrollTo({top:0,behavior:"smooth"});
+            </span>
+
+            <button class="add"
+              ${p.price===null?'disabled':''}
+              data-add="${p.id}">
+
+              ${p.price===null?'Próximamente':'Agregar +'}
+
+            </button>
+
+          </div>
+
+        </div>
+
+      `;
+
+      grid.appendChild(card);
+
+    });
+
 }
 
 renderProducts();
-updateCart();
+
+document.getElementById('filters').addEventListener('click',e=>{
+
+  const b=e.target.closest('button[data-filter]');
+
+  if(!b)return;
+
+  document.querySelectorAll('.filter').forEach(x=>{
+    x.classList.remove('active');
+  });
+
+  b.classList.add('active');
+
+  renderProducts(b.dataset.filter);
+
+});
+
+grid.addEventListener('click',e=>{
+
+  const b=e.target.closest('[data-add]');
+
+  if(!b)return;
+
+  cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;
+
+  updateCount();
+
+  b.textContent='¡Agregado!';
+
+  setTimeout(()=>{
+    b.textContent='Agregar +';
+  },900);
+
+});
+
+function updateCount(){
+
+  document.getElementById('cartCount').textContent=
+    Object.values(cart).reduce((a,b)=>a+b,0);
+
+}
+
+function total(){
+
+  return products.reduce(
+    (s,p)=>s+(cart[p.id]||0)*(p.price||0),
+    0
+  );
+
+}
+
+function openModal(id){
+  document.getElementById(id).classList.add('show');
+}
+
+function closeModal(id){
+  document.getElementById(id).classList.remove('show');
+}
+
+document.getElementById('openCart').onclick=()=>{
+
+  renderCart();
+
+  openModal('cartOverlay');
+
+};
+
+function renderCart(){
+
+  const box=document.getElementById('cartContent');
+
+  const items=products.filter(p=>cart[p.id]);
+
+  if(!items.length){
+
+    box.innerHTML=`
+      <div class="empty">
+        Tu carrito está esperando algo rico. 🌸
+        <br><br>
+        <a href="#menu" class="btn">Ver menú</a>
+      </div>
+    `;
+
+    return;
+
+  }
+
+  box.innerHTML=items.map(p=>`
+
+    <div class="cart-line">
+
+      <div>
+        <b>${p.name}</b>
+        <small>
+          ${money(p.price)} · ${money(p.price*cart[p.id])}
+        </small>
+      </div>
+
+      <div class="qty">
+
+        <button data-change="${p.id}" data-delta="-1">−</button>
+
+        <b>${cart[p.id]}</b>
+
+        <button data-change="${p.id}" data-delta="1">+</button>
+
+      </div>
+
+    </div>
+
+  `).join('')+`
+
+    <div class="total">
+      <span>Total</span>
+      <span>${money(total())}</span>
+    </div>
+
+    <button class="btn full" id="goCheckout">
+      Continuar (simulado)
+    </button>
+
+  `;
+
+}
+
+document.getElementById('cartContent').addEventListener('click',e=>{
+
+  const c=e.target.closest('[data-change]');
+
+  if(c){
+
+    const id=c.dataset.change;
+
+    cart[id]+=Number(c.dataset.delta);
+
+    if(cart[id]<=0)delete cart[id];
+
+    updateCount();
+
+    renderCart();
+
+  }
+
+  if(e.target.id==='goCheckout'){
+
+    document.getElementById('checkoutTotal').textContent=money(total());
+
+    closeModal('cartOverlay');
+
+    openModal('checkoutOverlay');
+
+  }
+
+});
+
+document.getElementById('checkoutForm').addEventListener('submit',e=>{
+
+  e.preventDefault();
+
+  if(!Object.keys(cart).length)return;
+
+  const name=document.getElementById('customerName').value;
+
+  const payment=document.getElementById('payment').value;
+
+  const delivery=document.getElementById('delivery').value;
+
+  const order='KM-'+Math.floor(10000+Math.random()*89999);
+
+  const date=new Date().toLocaleString('es-MX');
+
+  const lines=products
+    .filter(p=>cart[p.id])
+    .map(p=>`
+      <p>
+        ${cart[p.id]} × ${p.name}
+        — ${money(p.price*cart[p.id])}
+      </p>
+    `).join('');
+
+  document.getElementById('receipt').innerHTML=`
+
+    <h3>KUMIÉ · Café & dulces</h3>
+
+    <p style="text-align:center">
+      COMPROBANTE FICTICIO
+      <br>
+      <b>${order}</b>
+    </p>
+
+    <hr>
+
+    <p>
+      <b>Nombre:</b> ${escapeHTML(name)}
+      <br>
+      <b>Fecha:</b> ${date}
+      <br>
+      <b>Entrega:</b> ${delivery}
+      <br>
+      <b>Pago:</b> ${payment}
+    </p>
+
+    <hr>
+
+    ${lines}
+
+    <hr>
+
+    <p style="display:flex;justify-content:space-between">
+      <b>Total demostrativo</b>
+      <b>${money(total())}</b>
+    </p>
+
+    <p style="text-align:center;color:#9b6674">
+      Este comprobante es únicamente una demostración escolar.
+      No representa una compra ni un pago real.
+    </p>
+
+  `;
+
+  closeModal('checkoutOverlay');
+
+  openModal('receiptOverlay');
+
+  Object.keys(cart).forEach(k=>delete cart[k]);
+
+  updateCount();
+
+  document.getElementById('checkoutForm').reset();
+
+});
+
+function escapeHTML(s){
+
+  return s.replace(/[&<>"']/g,c=>({
+
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+
+  }[c]));
+
+}
+
+document.querySelectorAll('[data-close]').forEach(b=>{
+
+  b.onclick=()=>closeModal(b.dataset.close);
+
+});
+
+document.querySelectorAll('.overlay').forEach(o=>{
+
+  o.addEventListener('click',e=>{
+
+    if(e.target===o)closeModal(o.id);
+
+  });
+
+});
+
+document.getElementById('printReceipt').onclick=()=>window.print();
+
+document.getElementById('menuToggle').onclick=()=>{
+
+  document.getElementById('navlinks').classList.toggle('open');
+
+};
+
+document.querySelectorAll('.navlinks a').forEach(a=>{
+
+  a.addEventListener('click',()=>{
+
+    document.getElementById('navlinks').classList.remove('open');
+
+  });
+
+});
+
 </script>
+
 </body>
 </html>
