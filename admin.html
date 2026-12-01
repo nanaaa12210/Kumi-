@@ -4,274 +4,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Administración | KUMIÉ</title>
+<meta name="theme-color" content="#f8f1e7">
+<title>KUMIÉ | Administración</title>
 
 <style>
 :root {
-  --cream: #fbf6ef;
-  --beige: #efe2d3;
-  --brown: #76513c;
-  --dark: #3d2a22;
-  --pink: #f3dce2;
-  --gold: #c7a46a;
-  --white: #fffdf9;
+  --cream:#f8f1e7;
+  --paper:#fffaf3;
+  --beige:#e9d8c2;
+  --brown:#593b2b;
+  --coffee:#76513c;
+  --gold:#b38a50;
+  --pink:#e8b9c3;
+  --rose:#c8798c;
+  --green:#78866b;
+  --ink:#49352b;
+  --muted:#8a786b;
+  --line:#eadccc;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--cream);
-  color: var(--dark);
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:Arial,sans-serif;
 }
 
 header {
-  background: var(--white);
-  padding: 25px 7%;
-  border-bottom: 1px solid var(--beige);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+  background:var(--brown);
+  color:#fff7ed;
+  text-align:center;
+  padding:25px 15px;
 }
 
-.logo {
-  font-family: Georgia, serif;
-  font-size: 30px;
-  color: var(--brown);
-  letter-spacing: 4px;
+header h1 {
+  margin:0;
+  font-family:Georgia,serif;
+  letter-spacing:.18em;
+  font-size:2rem;
 }
 
 header p {
-  margin: 5px 0 0;
-  color: #987968;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-header a {
-  color: var(--brown);
-  text-decoration: none;
-  border: 1px solid var(--gold);
-  padding: 10px 16px;
-  border-radius: 25px;
-  font-size: 13px;
+  margin:8px 0 0;
+  font-size:.8rem;
+  letter-spacing:.13em;
 }
 
 main {
-  width: min(1100px, 90%);
-  margin: 40px auto;
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 18px;
 }
 
-h1 {
-  font-family: Georgia, serif;
-  font-size: 34px;
-  font-weight: normal;
+.top {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+  flex-wrap:wrap;
 }
 
-.subtitle {
-  color: #987968;
-  margin-bottom: 30px;
+h2 {
+  color:var(--brown);
+  font-family:Georgia,serif;
+}
+
+.small {
+  font-size:.85rem;
+  color:var(--muted);
+  line-height:1.6;
+}
+
+.link {
+  display:inline-block;
+  border-radius:99px;
+  padding:11px 17px;
+  background:var(--brown);
+  color:white;
+  text-decoration:none;
+  font-size:.85rem;
+}
+
+.link:hover { background:var(--gold); }
+
+.notice {
+  padding:14px;
+  background:#f5e8e8;
+  color:#8c5361;
+  border-radius:12px;
+  margin:20px 0;
+  line-height:1.6;
+  font-size:.85rem;
 }
 
 .stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin-bottom: 35px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:22px 0;
 }
 
 .stat {
-  background: var(--white);
-  padding: 22px;
-  border-radius: 18px;
-  border: 1px solid var(--beige);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:20px;
+  box-shadow:0 8px 24px #533b2510;
 }
 
 .stat span {
-  color: #987968;
-  font-size: 13px;
+  display:block;
+  color:var(--muted);
+  font-size:.85rem;
 }
 
 .stat strong {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 30px;
-  margin-top: 10px;
-  color: var(--brown);
+  display:block;
+  font-size:1.8rem;
+  color:var(--brown);
+  margin-top:8px;
 }
 
-.orders-title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
+.order {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:20px;
+  margin:15px 0;
+  box-shadow:0 8px 24px #533b2510;
 }
 
-.orders-title h2 {
-  font-family: Georgia, serif;
-  font-weight: normal;
+.orderhead {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+  padding-bottom:13px;
 }
 
-.order-card {
-  background: var(--white);
-  border: 1px solid var(--beige);
-  border-radius: 18px;
-  padding: 23px;
-  margin: 17px 0;
-}
-
-.order-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid var(--beige);
-  padding-bottom: 15px;
-}
-
-.order-number {
-  color: var(--brown);
-  font-weight: bold;
+.order h3 {
+  margin:0;
+  color:var(--brown);
+  font-family:Georgia,serif;
+  font-size:1.35rem;
 }
 
 .status {
-  background: var(--pink);
-  color: var(--brown);
-  padding: 7px 13px;
-  border-radius: 20px;
-  font-size: 12px;
+  display:inline-block;
+  background:#f1dfdf;
+  color:var(--brown);
+  padding:7px 12px;
+  border-radius:99px;
+  font-size:.8rem;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 17px;
-  margin: 18px 0;
-}
-
-.details div {
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.details b {
-  color: var(--brown);
+.order-details {
+  line-height:1.9;
+  font-size:.9rem;
+  margin:15px 0;
 }
 
 .items {
-  background: var(--cream);
-  padding: 15px;
-  border-radius: 12px;
-  font-size: 14px;
-  line-height: 1.8;
+  background:#f8f1e7;
+  padding:13px;
+  border-radius:12px;
+  line-height:1.8;
+  font-size:.88rem;
 }
 
-.total {
-  text-align: right;
-  font-size: 20px;
-  color: var(--brown);
-  font-weight: bold;
-  margin: 18px 0;
+.controls {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  margin-top:16px;
 }
 
-.actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-button {
-  border: none;
-  background: var(--brown);
-  color: white;
-  padding: 11px 17px;
-  border-radius: 22px;
-  cursor: pointer;
-  font-size: 13px;
-}
-
-button:hover {
-  opacity: .85;
-}
-
-button.secondary {
-  background: var(--pink);
-  color: var(--brown);
+select {
+  padding:11px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:white;
+  color:var(--ink);
+  max-width:100%;
 }
 
 .empty {
-  text-align: center;
-  padding: 50px 20px;
-  background: var(--white);
-  border-radius: 18px;
-  color: #987968;
-  border: 1px solid var(--beige);
+  text-align:center;
+  padding:45px 20px;
+  background:var(--paper);
+  border-radius:17px;
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.delete {
+  border:1px solid #d9aab2;
+  background:#fff4f4;
+  color:#965766;
+  border-radius:99px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-size:.8rem;
 }
 
 footer {
-  text-align: center;
-  padding: 30px;
-  color: #987968;
-  font-size: 12px;
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:.8rem;
 }
 
+@media(max-width:650px) {
+  .stats { grid-template-columns:1fr; }
+  .orderhead { align-items:flex-start; }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div>
-    <div class="logo">KUMIÉ 🌸</div>
-    <p>CAFÉ • MATCHA • SWEETS</p>
-  </div>
-
-  <a href="index.html">Volver a la cafetería</a>
+  <h1>KUMIÉ</h1>
+  <p>CAFÉ · MATCHA · SWEETS</p>
+  <p>Panel de administración 🌸</p>
 </header>
 
 <main>
-  <h1>Panel de administración</h1>
-  <p class="subtitle">Bienvenida al espacio de gestión de pedidos de KUMIÉ.</p>
 
-  <section class="stats">
+  <div class="top">
+    <div>
+      <h2>Pedidos de KUMIÉ</h2>
+      <p class="small">Consulta y actualiza los pedidos de demostración.</p>
+    </div>
+
+    <a class="link" href="index.html">← Volver a la tienda</a>
+  </div>
+
+  <div class="notice">
+    Este panel forma parte de un proyecto escolar. Los pedidos y pagos son ficticios.
+    La información se guarda únicamente en el almacenamiento local de este navegador.
+    No se realizan cobros ni entregas reales.
+  </div>
+
+  <div class="stats">
     <div class="stat">
       <span>Pedidos registrados</span>
-      <strong id="totalOrders">0</strong>
+      <strong id="countOrders">0</strong>
     </div>
 
     <div class="stat">
       <span>En preparación</span>
-      <strong id="preparingOrders">0</strong>
+      <strong id="countPreparing">0</strong>
     </div>
 
     <div class="stat">
-      <span>Listos para recoger</span>
-      <strong id="readyOrders">0</strong>
+      <span>Listos o entregados</span>
+      <strong id="countDone">0</strong>
     </div>
-
-    <div class="stat">
-      <span>Entregados</span>
-      <strong id="deliveredOrders">0</strong>
-    </div>
-  </section>
-
-  <div class="orders-title">
-    <h2>Pedidos de clientes ☕</h2>
-    <button class="secondary" onclick="loadOrders()">Actualizar pedidos</button>
   </div>
 
-  <section id="ordersList"></section>
+  <h2>Lista de pedidos 🌷</h2>
+
+  <div id="ordersList"></div>
+
 </main>
 
 <footer>
-  KUMIÉ · Proyecto escolar · Pedidos y pagos ficticios 🌸
+  KUMIÉ · Proyecto escolar · Administración demostrativa
 </footer>
 
 <script>
+const KEY = "kumieOrders";
+
+const money = n =>
+  "$" + Number(n || 0).toFixed(0) + " MXN";
+
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -282,90 +294,119 @@ function escapeHTML(value) {
   }[c]));
 }
 
-function money(n) {
-  return "$" + Number(n || 0).toFixed(0) + " MXN";
+function getOrders() {
+  try {
+    const orders = JSON.parse(localStorage.getItem(KEY) || "[]");
+    return Array.isArray(orders) ? orders : [];
+  } catch (error) {
+    return [];
+  }
 }
 
-function loadOrders() {
-  const orders = JSON.parse(localStorage.getItem("kumieOrders") || "[]");
+function saveOrders(orders) {
+  localStorage.setItem(KEY, JSON.stringify(orders));
+}
 
-  document.getElementById("totalOrders").textContent = orders.length;
-  document.getElementById("preparingOrders").textContent =
+function renderOrders() {
+  const orders = getOrders();
+
+  document.getElementById("countOrders").textContent =
+    orders.length;
+
+  document.getElementById("countPreparing").textContent =
     orders.filter(o => o.status === "En preparación").length;
-  document.getElementById("readyOrders").textContent =
-    orders.filter(o => o.status === "Listo para recoger").length;
-  document.getElementById("deliveredOrders").textContent =
-    orders.filter(o => o.status === "Entregado").length;
 
-  const list = document.getElementById("ordersList");
+  document.getElementById("countDone").textContent =
+    orders.filter(o =>
+      ["Listo para recoger", "En camino", "Entregado"].includes(o.status)
+    ).length;
+
+  const box = document.getElementById("ordersList");
 
   if (!orders.length) {
-    list.innerHTML = `
+    box.innerHTML = `
       <div class="empty">
-        <h3>🌸 Todavía no hay pedidos</h3>
-        <p>Cuando se genere un comprobante en la cafetería, aparecerá aquí.</p>
+        <div style="font-size:2.5rem">🌸</div>
+        <h3>Todavía no hay pedidos</h3>
+        <p>Ve a la tienda, agrega productos al carrito y crea un comprobante ficticio.</p>
       </div>
     `;
     return;
   }
 
-  list.innerHTML = orders.map((o, index) => `
-    <article class="order-card">
-      <div class="order-top">
-        <span class="order-number">${escapeHTML(o.order)}</span>
-        <span class="status">${escapeHTML(o.status)}</span>
-      </div>
+  box.innerHTML = orders.map((order, index) => {
+    const statuses = [
+      "Recibido",
+      "En preparación",
+      "Listo para recoger",
+      "En camino",
+      "Entregado"
+    ];
 
-      <div class="details">
-        <div><b>Cliente:</b><br>${escapeHTML(o.name)}</div>
-        <div><b>Fecha:</b><br>${escapeHTML(o.date)}</div>
-        <div><b>Entrega:</b><br>${escapeHTML(o.delivery)}</div>
-        <div><b>Dirección:</b><br>${escapeHTML(o.address || "No aplica")}</div>
-        <div><b>Pago:</b><br>${escapeHTML(o.payment)}</div>
-      </div>
+    return `
+      <article class="order">
 
-      <div class="items">
-        <b>Productos:</b><br>
-        ${(o.items || []).map(item =>
-          `${escapeHTML(item.quantity)} × ${escapeHTML(item.name)} — ${money(item.subtotal)}`
-        ).join("<br>")}
-      </div>
+        <div class="orderhead">
+          <div>
+            <h3>${escapeHTML(order.id)}</h3>
+            <span class="small">${escapeHTML(order.date)}</span>
+          </div>
 
-      <div class="total">Total: ${money(o.total)}</div>
+          <span class="status">
+            ${escapeHTML(order.status || "Recibido")}
+          </span>
+        </div>
 
-      <div class="actions">
-        <button onclick="changeStatus(${index}, 'En preparación')">
-          En preparación
-        </button>
+        <div class="order-details">
+          <b>Cliente:</b> ${escapeHTML(order.name)}<br>
+          <b>Entrega:</b> ${escapeHTML(order.delivery)}<br>
+          <b>Pago:</b> ${escapeHTML(order.payment)}<br>
+          <b>Total:</b> ${money(order.total)}
+        </div>
 
-        <button onclick="changeStatus(${index}, 'Listo para recoger')">
-          Listo para recoger
-        </button>
+        <div class="items">
+          <b>Productos solicitados:</b><br>
+          ${(order.items || []).map(item => `
+            ${escapeHTML(item.quantity)} ×
+            ${escapeHTML(item.name)}
+            — ${money(item.subtotal)}
+          `).join("<br>")}
+        </div>
 
-        <button onclick="changeStatus(${index}, 'Entregado')">
-          Entregado
-        </button>
+        <div class="controls">
+          <label class="small" for="status-${index}">
+            Actualizar estado:
+          </label>
 
-        <button class="secondary" onclick="changeStatus(${index}, 'Recibido')">
-          Recibido
-        </button>
-      </div>
-    </article>
-  `).join("");
+          <select id="status-${index}" data-index="${index}">
+            ${statuses.map(status => `
+              <option value="${status}"
+                ${status === (order.status || "Recibido") ? "selected" : ""}>
+                ${status}
+              </option>
+            `).join("")}
+          </select>
+        </div>
+
+      </article>
+    `;
+  }).join("");
+
+  box.querySelectorAll("select[data-index]").forEach(select => {
+    select.addEventListener("change", () => {
+      const orders = getOrders();
+      const index = Number(select.dataset.index);
+
+      if (!orders[index]) return;
+
+      orders[index].status = select.value;
+      saveOrders(orders);
+      renderOrders();
+    });
+  });
 }
 
-function changeStatus(index, status) {
-  const orders = JSON.parse(localStorage.getItem("kumieOrders") || "[]");
-
-  if (!orders[index]) return;
-
-  orders[index].status = status;
-  localStorage.setItem("kumieOrders", JSON.stringify(orders));
-
-  loadOrders();
-}
-
-loadOrders();
+renderOrders();
 </script>
 
 </body>
