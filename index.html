@@ -921,366 +921,52 @@ footer strong { color:var(--brown); }
         <span id="checkoutTotal">$0 MXN</span>
       </div>
 
-      <button class="btn full" type="submit">Crear comprobante ficticio</button>
-    </form>
-  </div>
-</div>
-
-<!-- COMPROBANTE -->
-<div class="overlay" id="receiptOverlay">
-  <div class="modal">
-    <div class="modal-head">
-      <h2>Comprobante KUMIÉ</h2>
-      <button class="close" data-close="receiptOverlay">×</button>
-    </div>
-    <div class="receipt" id="receipt"></div>
-    <button class="btn full" id="printReceipt">Imprimir / Guardar PDF</button>
-  </div>
-</div>
-
-<script>
-// IMPORTANTE: esta función conserva las carpetas y codifica
-// espacios, acentos y caracteres especiales de cada nombre.
-function imagePath(nombreArchivo) {
-  return "assets/" + nombreArchivo
-    .split("/")
-    .map(nombre => encodeURIComponent(nombre))
-    .join("/");
-}
-
-// NOMBRES DE ARCHIVOS: deben coincidir con los de tu carpeta assets.
-const products = [
-  {
-    id:"oreo",
-    name:"Batido de Oreo",
-    category:"bebidas",
-    price:85,
-    image:"Batido de oreo.png",
-    tag:"Favorito",
-    desc:"Batido cremoso con galletas Oreo y un toque de chocolate."
-  },
-  {
-    id:"cafe-amargo",
-    name:"Café amargo",
-    category:"cafes",
-    price:45,
-    image:"Cafe amargo.png",
-    tag:"Clásico",
-    desc:"Café de sabor intenso, ideal para quienes disfrutan el café tradicional."
-  },
-  {
-    id:"cafe-olla",
-    name:"Café clásico de olla",
-    category:"cafes",
-    price:50,
-    image:"Cafe clásico de olla.png",
-    tag:"Tradicional",
-    desc:"Café aromático con ese toque casero que reconforta."
-  },
-  {
-    id:"vainilla",
-    name:"Café con vainilla clásico",
-    category:"cafes",
-    price:60,
-    image:"Cafe con vainilla clásico.png",
-    tag:"Suave",
-    desc:"Café con un delicado toque de vainilla."
-  },
-  {
-    id:"cappuccino",
-    name:"Cappuccino",
-    category:"cafes",
-    price:65,
-    image:"Cappuchino.png",
-    tag:"Favorito",
-    desc:"Espresso con leche vaporizada y una capa de espuma cremosa."
-  },
-  {
-    id:"cheesecake-choco",
-    name:"Cheesecake de chocolate",
-    category:"postres",
-    price:75,
-    image:"Chessecake de chocolate.jpeg",
-    tag:"Postre",
-    desc:"Cheesecake cremoso con delicioso sabor a chocolate."
-  },
-  {
-    id:"cheesecake-oreo",
-    name:"Cheesecake de Oreo",
-    category:"postres",
-    price:75,
-    image:"Chessecake de oreo.png",
-    tag:"Favorito",
-    desc:"Postre cremoso con galleta Oreo y una base crujiente."
-  },
-  {
-    id:"combo-oreo",
-    name:"Combo Oreo Vainilla",
-    category:"combos",
-    price:125,
-    image:"Combo Oreo Vainilla.jpeg",
-    tag:"Combo",
-    desc:"Una combinación dulce para disfrutar tu bebida y postre favoritos."
-  },
-  {
-    id:"combo-red",
-    name:"Combo Red Cake",
-    category:"combos",
-    price:130,
-    image:"Combo red cake.jpeg",
-    tag:"Combo especial",
-    desc:"Una opción especial con el delicioso toque Red Cake."
-  },
-  {
-    id:"combo-matcha",
-    name:"Combo Matcha sin azúcar",
-    category:"combos",
-    price:120,
-    image:"Combo sin azúcar Matcha.png",
-    tag:"Especial",
-    desc:"Una combinación inspirada en el sabor suave del matcha."
-  },
-  {
-    id:"croissant",
-    name:"Croissant con fresas",
-    category:"postres",
-    price:65,
-    image:"Croassand con fresas.jpeg",
-    tag:"Panadería",
-    desc:"Croissant hojaldrado acompañado de fresas."
-  },
-  {
-    id:"galletas-red",
-    name:"Galletas Red Cake",
-    category:"postres",
-    price:45,
-    image:"Galletas de red cake.png",
-    tag:"Dulce antojo",
-    desc:"Galletitas suaves con un toque Red Cake."
-  },
-  {
-    id:"malteada-choco",
-    name:"Malteada de chocolate",
-    category:"bebidas",
-    price:80,
-    image:"Malteada de Chocolate.jpeg",
-    tag:"Cremosa",
-    desc:"Malteada de chocolate con una textura suave y cremosa."
-  },
-  {
-    id:"malteada-fresa",
-    name:"Malteada de fresa",
-    category:"bebidas",
-    price:80,
-    image:"Malteada de Fresa.jpeg",
-    tag:"Favorita",
-    desc:"Malteada de fresa con un sabor dulce y refrescante."
-  },
-  {
-    id:"malteada-frutos",
-    name:"Malteada de frutos rojos",
-    category:"bebidas",
-    price:85,
-    image:"Malteada de Frutos rojos.jpeg",
-    tag:"Frutal",
-    desc:"Malteada cremosa con el sabor de los frutos rojos."
-  },
-  {
-    id:"muffin-matcha",
-    name:"Muffin de matcha sin azúcar",
-    category:"matcha",
-    price:55,
-    image:"Moffin de matcha sin azúcar.png",
-    tag:"Matcha",
-    desc:"Muffin con el característico sabor del matcha."
-  },
-  {
-    id:"coco-choco",
-    name:"Postre de coco y chocolate",
-    category:"postres",
-    price:65,
-    image:"Postre de Coco y chocolate.jpeg",
-    tag:"Especial",
-    desc:"Postre con una combinación de coco y chocolate."
-  },
-  {
-    id:"te-matcha",
-    name:"Té de matcha sin azúcar",
-    category:"matcha",
-    price:55,
-    image:"Té de matcha sin azúcar.png",
-    tag:"Matcha",
-    desc:"Té preparado con matcha, de sabor suave y tradicional."
-  }
-];
-
-const cart = {};
-const grid = document.getElementById("productGrid");
-const money = n => "$" + n.toFixed(0) + " MXN";
-
-function renderProducts(filter="todos") {
-  grid.innerHTML = "";
-
-  const filtered = products.filter(p =>
-    filter === "todos" || p.category === filter
-  );
-
-  filtered.forEach(p => {
-    const card = document.createElement("article");
-    card.className = "product";
-
-    card.innerHTML = `
-      <img
-        src="${imagePath(p.image)}"
-        alt="${p.name}"
-        loading="lazy"
-        onerror="this.onerror=null;this.alt='No se encontró la fotografía: ${p.name}';this.style.objectFit='contain';this.style.padding='25px';this.src='';"
-      >
-      <div class="product-info">
-        <span class="tag">${p.tag}</span>
-        <h3>${p.name}</h3>
-        <p>${p.desc}</p>
-        <div class="product-foot">
-          <span class="price">${money(p.price)}</span>
-          <button class="add" data-add="${p.id}">Agregar +</button>
-        </div>
-      </div>
-    `;
-
-    grid.appendChild(card);
-  });
-}
-
-renderProducts();
-
-// FILTROS DEL MENÚ
-document.getElementById("filters").addEventListener("click", e => {
-  const button = e.target.closest("button[data-filter]");
-  if (!button) return;
-
-  document.querySelectorAll(".filter").forEach(x =>
-    x.classList.remove("active")
-  );
-
-  button.classList.add("active");
-  renderProducts(button.dataset.filter);
-});
-
-// AGREGAR PRODUCTOS
-grid.addEventListener("click", e => {
-  const button = e.target.closest("[data-add]");
-  if (!button) return;
-
-  const id = button.dataset.add;
-  cart[id] = (cart[id] || 0) + 1;
-
-  updateCount();
-
-  button.textContent = "¡Agregado!";
-  setTimeout(() => button.textContent = "Agregar +", 900);
-});
-
-function updateCount() {
-  document.getElementById("cartCount").textContent =
-    Object.values(cart).reduce((a,b) => a+b, 0);
-}
-
-function total() {
-  return products.reduce((sum,p) =>
-    sum + (cart[p.id] || 0) * p.price, 0
-  );
-}
-
-function open(id) {
-  document.getElementById(id).classList.add("show");
-}
-
-function close(id) {
-  document.getElementById(id).classList.remove("show");
-}
-
-// ABRIR CARRITO
-document.getElementById("openCart").onclick = () => {
-  renderCart();
-  open("cartOverlay");
-};
-
-// MOSTRAR CARRITO
-function renderCart() {
-  const box = document.getElementById("cartContent");
-  const items = products.filter(p => cart[p.id]);
-
-  if (!items.length) {
-    box.innerHTML = `
-      <div class="empty">
-        Tu carrito está esperando algo rico. 🌸
-        <br><br>
-        <a href="#menu" class="btn" id="backMenu">Ver menú</a>
-      </div>
-    `;
-    return;
-  }
-
-  box.innerHTML = items.map(p => `
-    <div class="cart-line">
-      <div>
-        <b>${p.name}</b>
-        <small>${money(p.price)} · ${money(p.price * cart[p.id])}</small>
-      </div>
-      <div class="qty">
-        <button data-change="${p.id}" data-delta="-1">−</button>
-        <b>${cart[p.id]}</b>
-        <button data-change="${p.id}" data-delta="1">+</button>
-      </div>
-    </div>
-  `).join("") + `
-    <div class="total">
-      <span>Total</span>
-      <span>${money(total())}</span>
-    </div>
-    <button class="btn full" id="goCheckout">Continuar (simulado)</button>
-  `;
-}
-
-// CAMBIAR CANTIDADES Y CONTINUAR
-document.getElementById("cartContent").addEventListener("click", e => {
-  const change = e.target.closest("[data-change]");
-
-  if (change) {
-    const id = change.dataset.change;
-    cart[id] += Number(change.dataset.delta);
-
-    if (cart[id] <= 0) delete cart[id];
-
-    updateCount();
-    renderCart();
-  }
-
-  if (e.target.id === "goCheckout") {
-    document.getElementById("checkoutTotal").textContent = money(total());
-    close("cartOverlay");
-    open("checkoutOverlay");
-  }
-});
-
-// CREAR COMPROBANTE FICTICIO
+      
+// CREAR COMPROBANTE FICTICIO Y GUARDAR PEDIDO
 document.getElementById("checkoutForm").addEventListener("submit", e => {
   e.preventDefault();
 
   if (!Object.keys(cart).length) return;
 
-  const name = document.getElementById("customerName").value;
+  const name = document.getElementById("customerName").value.trim();
   const payment = document.getElementById("payment").value;
   const delivery = document.getElementById("delivery").value;
 
   const order = "KM-" + Math.floor(10000 + Math.random() * 89999);
   const date = new Date().toLocaleString("es-MX");
+  const orderTotal = total();
 
-  const lines = products
+  const items = products
     .filter(p => cart[p.id])
-    .map(p => `
-      <p>${cart[p.id]} × ${p.name} — ${money(p.price * cart[p.id])}</p>
-    `).join("");
+    .map(p => ({
+      name: p.name,
+      quantity: cart[p.id],
+      price: p.price,
+      subtotal: p.price * cart[p.id]
+    }));
+
+  const newOrder = {
+    order,
+    name,
+    date,
+    payment,
+    delivery,
+    address: "",
+    items,
+    total: orderTotal,
+    status: "Recibido"
+  };
+
+  const savedOrders = JSON.parse(
+    localStorage.getItem("kumieOrders") || "[]"
+  );
+
+  savedOrders.unshift(newOrder);
+  localStorage.setItem("kumieOrders", JSON.stringify(savedOrders));
+
+  const lines = items.map(item => `
+    <p>${item.quantity} × ${escapeHTML(item.name)} — ${money(item.subtotal)}</p>
+  `).join("");
 
   document.getElementById("receipt").innerHTML = `
     <h3>KUMIÉ · Café & dulces</h3>
@@ -1292,15 +978,15 @@ document.getElementById("checkoutForm").addEventListener("submit", e => {
     <p>
       <b>Nombre:</b> ${escapeHTML(name)}<br>
       <b>Fecha:</b> ${date}<br>
-      <b>Entrega:</b> ${delivery}<br>
-      <b>Pago:</b> ${payment}
+      <b>Entrega:</b> ${escapeHTML(delivery)}<br>
+      <b>Pago:</b> ${escapeHTML(payment)}
     </p>
     <hr>
     ${lines}
     <hr>
     <p style="display:flex;justify-content:space-between">
       <b>Total demostrativo</b>
-      <b>${money(total())}</b>
+      <b>${money(orderTotal)}</b>
     </p>
     <p style="text-align:center;color:#9b6674">
       Este comprobante es únicamente una demostración escolar.
@@ -1315,6 +1001,7 @@ document.getElementById("checkoutForm").addEventListener("submit", e => {
   updateCount();
   document.getElementById("checkoutForm").reset();
 });
+
 
 // PROTEGER EL TEXTO DEL NOMBRE EN EL COMPROBANTE
 function escapeHTML(s) {
