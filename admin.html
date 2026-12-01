@@ -77,17 +77,21 @@ h2 {
   line-height:1.6;
 }
 
-.link {
+.link,.refresh {
   display:inline-block;
+  border:0;
   border-radius:99px;
   padding:11px 17px;
   background:var(--brown);
   color:white;
   text-decoration:none;
   font-size:.85rem;
+  cursor:pointer;
 }
 
-.link:hover { background:var(--gold); }
+.link:hover,.refresh:hover {
+  background:var(--gold);
+}
 
 .notice {
   padding:14px;
@@ -202,14 +206,14 @@ select {
   line-height:1.8;
 }
 
-.delete {
-  border:1px solid #d9aab2;
-  background:#fff4f4;
-  color:#965766;
-  border-radius:99px;
-  padding:10px 14px;
-  cursor:pointer;
-  font-size:.8rem;
+.update-message {
+  background:#e7eadf;
+  color:#536448;
+  padding:12px;
+  border-radius:12px;
+  margin-top:12px;
+  font-size:.85rem;
+  display:none;
 }
 
 footer {
@@ -222,6 +226,8 @@ footer {
 @media(max-width:650px) {
   .stats { grid-template-columns:1fr; }
   .orderhead { align-items:flex-start; }
+  .controls { align-items:stretch; }
+  .controls select { width:100%; }
 }
 </style>
 </head>
@@ -239,15 +245,23 @@ footer {
   <div class="top">
     <div>
       <h2>Pedidos de KUMIÉ</h2>
-      <p class="small">Consulta y actualiza los pedidos de demostración.</p>
+      <p class="small">
+        Consulta y actualiza los pedidos de demostración.
+      </p>
     </div>
 
-    <a class="link" href="index.html">← Volver a la tienda</a>
+    <div>
+      <button class="refresh" id="refreshOrders" type="button">
+        ↻ Actualizar
+      </button>
+      <a class="link" href="index.html">← Volver a la tienda</a>
+    </div>
   </div>
 
   <div class="notice">
-    Este panel forma parte de un proyecto escolar. Los pedidos y pagos son ficticios.
-    La información se guarda únicamente en el almacenamiento local de este navegador.
+    Este panel forma parte de un proyecto escolar.
+    Los pedidos y pagos son ficticios. La información se guarda
+    únicamente en el almacenamiento local de este navegador.
     No se realizan cobros ni entregas reales.
   </div>
 
@@ -270,7 +284,15 @@ footer {
 
   <h2>Lista de pedidos 🌷</h2>
 
+  <p class="small">
+    Los cambios de estado se guardan automáticamente.
+  </p>
+
   <div id="ordersList"></div>
+
+  <div class="update-message" id="updateMessage" aria-live="polite">
+    Estado actualizado correctamente. 🌸
+  </div>
 
 </main>
 
@@ -281,9 +303,17 @@ footer {
 <script>
 const KEY = "kumieOrders";
 
-const money = n =>
-  "$" + Number(n || 0).toFixed(0) + " MXN";
+// FORMATO DE PRECIOS
+const money = n => {
+  const value = Number(n || 0);
+  const formatted = Number.isInteger(value)
+    ? value.toFixed(0)
+    : value.toFixed(2);
 
+  return "$" + formatted + " MXN";
+};
+
+// PROTEGER TEXTO
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
     "&":"&amp;",
@@ -294,6 +324,7 @@ function escapeHTML(value) {
   }[c]));
 }
 
+// LEER PEDIDOS
 function getOrders() {
   try {
     const orders = JSON.parse(localStorage.getItem(KEY) || "[]");
@@ -303,10 +334,38 @@ function getOrders() {
   }
 }
 
+// GUARDAR PEDIDOS
 function saveOrders(orders) {
   localStorage.setItem(KEY, JSON.stringify(orders));
 }
 
+// IDENTIFICAR TIPO DE ENTREGA
+function isHomeDelivery(order) {
+  return String(order.delivery || "")
+    .toLowerCase()
+    .includes("domicilio");
+}
+
+// ESTADOS DISPONIBLES SEGÚN ENTREGA
+function getStatuses(order) {
+  if (isHomeDelivery(order)) {
+    return [
+      "Recibido",
+      "En preparación",
+      "En camino",
+      "Entregado"
+    ];
+  }
+
+  return [
+    "Recibido",
+    "En preparación",
+    "Listo para recoger",
+    "Entregado"
+  ];
+}
+
+// MOSTRAR PEDIDOS
 function renderOrders() {
   const orders = getOrders();
 
@@ -314,11 +373,14 @@ function renderOrders() {
     orders.length;
 
   document.getElementById("countPreparing").textContent =
-    orders.filter(o => o.status === "En preparación").length;
+    orders.filter(o =>
+      o.status === "En preparación"
+    ).length;
 
   document.getElementById("countDone").textContent =
     orders.filter(o =>
-      ["Listo para recoger", "En camino", "Entregado"].includes(o.status)
+      ["Listo para recoger", "En camino", "Entregado"]
+        .includes(o.status)
     ).length;
 
   const box = document.getElementById("ordersList");
@@ -328,20 +390,24 @@ function renderOrders() {
       <div class="empty">
         <div style="font-size:2.5rem">🌸</div>
         <h3>Todavía no hay pedidos</h3>
-        <p>Ve a la tienda, agrega productos al carrito y crea un comprobante ficticio.</p>
+        <p>
+          Ve a la tienda, agrega productos al carrito
+          y crea un comprobante ficticio.
+        </p>
       </div>
     `;
     return;
   }
 
   box.innerHTML = orders.map((order, index) => {
-    const statuses = [
-      "Recibido",
-      "En preparación",
-      "Listo para recoger",
-      "En camino",
-      "Entregado"
-    ];
+    const statuses = getStatuses(order);
+    const currentStatus = statuses.includes(order.status)
+      ? order.status
+      : "Recibido";
+
+    const items = Array.isArray(order.items)
+      ? order.items
+      : [];
 
     return `
       <article class="order">
@@ -349,11 +415,13 @@ function renderOrders() {
         <div class="orderhead">
           <div>
             <h3>${escapeHTML(order.id)}</h3>
-            <span class="small">${escapeHTML(order.date)}</span>
+            <span class="small">
+              ${escapeHTML(order.date)}
+            </span>
           </div>
 
           <span class="status">
-            ${escapeHTML(order.status || "Recibido")}
+            ${escapeHTML(currentStatus)}
           </span>
         </div>
 
@@ -366,7 +434,7 @@ function renderOrders() {
 
         <div class="items">
           <b>Productos solicitados:</b><br>
-          ${(order.items || []).map(item => `
+          ${items.map(item => `
             ${escapeHTML(item.quantity)} ×
             ${escapeHTML(item.name)}
             — ${money(item.subtotal)}
@@ -378,11 +446,16 @@ function renderOrders() {
             Actualizar estado:
           </label>
 
-          <select id="status-${index}" data-index="${index}">
+          <select
+            id="status-${index}"
+            data-order-id="${escapeHTML(order.id)}"
+          >
             ${statuses.map(status => `
-              <option value="${status}"
-                ${status === (order.status || "Recibido") ? "selected" : ""}>
-                ${status}
+              <option
+                value="${escapeHTML(status)}"
+                ${status === currentStatus ? "selected" : ""}
+              >
+                ${escapeHTML(status)}
               </option>
             `).join("")}
           </select>
@@ -392,20 +465,70 @@ function renderOrders() {
     `;
   }).join("");
 
-  box.querySelectorAll("select[data-index]").forEach(select => {
-    select.addEventListener("change", () => {
-      const orders = getOrders();
-      const index = Number(select.dataset.index);
-
-      if (!orders[index]) return;
-
-      orders[index].status = select.value;
-      saveOrders(orders);
-      renderOrders();
+  box.querySelectorAll("select[data-order-id]")
+    .forEach(select => {
+      select.addEventListener("change", () => {
+        updateOrderStatus(
+          select.dataset.orderId,
+          select.value
+        );
+      });
     });
-  });
 }
 
+// ACTUALIZAR ESTADO
+function updateOrderStatus(orderId, newStatus) {
+  const orders = getOrders();
+
+  const order = orders.find(o =>
+    String(o.id) === String(orderId)
+  );
+
+  if (!order) return;
+
+  const allowedStatuses = getStatuses(order);
+
+  if (!allowedStatuses.includes(newStatus)) {
+    alert("Ese estado no corresponde al tipo de entrega.");
+    renderOrders();
+    return;
+  }
+
+  order.status = newStatus;
+  order.updatedAt = new Date().toISOString();
+
+  saveOrders(orders);
+  renderOrders();
+
+  const message = document.getElementById("updateMessage");
+  message.textContent =
+    "¡Estado actualizado! Pedido " +
+    orderId + ": " + newStatus + " 🌸";
+
+  message.style.display = "block";
+
+  // Ocultar el mensaje después de unos segundos
+  setTimeout(() => {
+    message.style.display = "none";
+  }, 4000);
+}
+
+// BOTÓN DE ACTUALIZACIÓN MANUAL
+document.getElementById("refreshOrders").onclick = () => {
+  renderOrders();
+};
+
+// DETECTAR NUEVOS PEDIDOS O CAMBIOS EN OTRA PESTAÑA
+window.addEventListener("storage", event => {
+  if (event.key === KEY) {
+    renderOrders();
+  }
+});
+
+// ACTUALIZACIÓN AUTOMÁTICA
+setInterval(renderOrders, 3000);
+
+// CARGAR AL ABRIR
 renderOrders();
 </script>
 
